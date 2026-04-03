@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Descubra seu Arquétipo de Cor — Lê Consultoria</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F5F0E8;
+    --ink: #1A1714;
+    --muted: #6B6359;
+    --border: rgba(26,23,20,0.12);
+    --gold: #B8965A;
+    --gold-light: #F0E6D0;
+    --arch-autumn: #8B4513;
+    --arch-spring: #C85A2A;
+    --arch-winter: #2C4A6E;
+    --arch-summer: #7A4060;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    line-height: 1.7;
+  }
+
+  /* HEADER */
+  header {
+    text-align: center;
+    padding: 4rem 2rem 3rem;
+    border-bottom: 0.5px solid var(--border);
+    position: relative;
+  }
+  .logo-line {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+  header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(2.2rem, 6vw, 3.8rem);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin-bottom: 1rem;
+    color: var(--ink);
+  }
+  header h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  header p {
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 420px;
+    margin: 0 auto;
+    line-height: 1.75;
+  }
+  .gold-rule {
+    width: 40px;
+    height: 0.5px;
+    background: var(--gold);
+    margin: 2rem auto;
+  }
+
+  /* MAIN */
+  main {
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+
+  /* PROGRESS */
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 2.5rem;
+  }
+  .progress-track {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    position: relative;
+    overflow: hidden;
+    border-radius: 1px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--gold);
+    transition: width 0.5s cubic-bezier(.4,0,.2,1);
+    width: 0%;
+  }
+  .progress-label {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* QUESTIONS */
+  .question {
+    padding: 1.75rem 0;
+    border-bottom: 0.5px solid var(--border);
+    animation: fadeIn 0.4s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  .q-number {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+  }
+  .q-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--ink);
+    margin-bottom: 1.25rem;
+  }
+  .q-options {
+    display: flex;
+    gap: 8px;
+  }
+  .q-btn {
+    flex: 1;
+    padding: 10px 8px;
+    border: 0.5px solid var(--border);
+    background: transparent;
+    font-family: 'Jost', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-radius: 2px;
+  }
+  .q-btn:hover {
+    border-color: var(--gold);
+    color: var(--ink);
+    background: var(--gold-light);
+  }
+  .q-btn.selected {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--cream);
+    font-weight: 400;
+  }
+
+  /* CTA */
+  .cta-wrap {
+    margin-top: 3rem;
+    text-align: center;
+  }
+  .cta-note {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 1.25rem;
+    letter-spacing: 0.05em;
+  }
+  .cta-btn {
+    display: inline-block;
+    padding: 14px 48px;
+    background: var(--ink);
+    color: var(--cream);
+    font-family: 'Jost', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    border-radius: 1px;
+  }
+  .cta-btn:hover:not(:disabled) {
+    background: var(--gold);
+  }
+  .cta-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+
+  /* RESULT */
+  #result {
+    display: none;
+    animation: fadeIn 0.6s ease;
+  }
+  .result-intro {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 0.75rem;
+  }
+  .result-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 8vw, 5rem);
+    font-weight: 300;
+    text-align: center;
+    line-height: 1;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+  }
+  .result-season {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--gold);
+    margin-bottom: 2rem;
+  }
+  .result-card {
+    border: 0.5px solid var(--border);
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    border-radius: 2px;
+  }
+  .result-keyword-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1.25rem;
+  }
+  .result-keyword {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 1px;
+    font-weight: 400;
+  }
+  .result-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .result-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    font-size: 13px;
+  }
+  .detail-item { }
+  .detail-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .detail-value {
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .scores-title {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+  .scores-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 2rem;
+  }
+  .score-item {
+    padding: 14px;
+    border: 0.5px solid var(--border);
+    border-radius: 2px;
+  }
+  .score-arch {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+  .score-season {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .score-bar-track {
+    height: 1px;
+    background: var(--border);
+    border-radius: 1px;
+    margin-bottom: 4px;
+  }
+  .score-bar-fill {
+    height: 100%;
+    border-radius: 1px;
+    transition: width 1s cubic-bezier(.4,0,.2,1);
+  }
+  .score-pts {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+  .winner-badge {
+    display: inline-block;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: var(--gold-light);
+    color: var(--gold);
+    padding: 2px 8px;
+    border-radius: 1px;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+
+  .cta-consult {
+    text-align: center;
+    padding: 2rem;
+    border: 0.5px solid var(--border);
+    border-radius: 2px;
+    margin-bottom: 2rem;
+  }
+  .cta-consult p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    color: var(--ink);
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+  }
+  .cta-consult a {
+    display: inline-block;
+    padding: 12px 36px;
+    border: 0.5px solid var(--ink);
+    color: var(--ink);
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    border-radius: 1px;
+  }
+  .cta-consult a:hover {
+    background: var(--ink);
+    color: var(--cream);
+  }
+  .reset-btn {
+    background: none;
+    border: none;
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    cursor: pointer;
+    text-decoration: underline;
+    display: block;
+    margin: 0 auto;
+    padding: 8px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 2rem;
+    border-top: 0.5px solid var(--border);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="logo-line">Letícia Redua · Estrategista de Imagem e Estilo</p>
+  <div class="gold-rule"></div>
+  <h1>Descubra seu<br><em>Arquétipo de Cor</em></h1>
+  <div class="gold-rule"></div>
+  <p>12 afirmações. Vá com o primeiro instinto — não existe resposta certa ou errada.</p>
+</header>
+
+<main>
+  <div id="quiz-section">
+    <div class="progress-wrap">
+      <span class="progress-label" id="progress-text">0 / 12</span>
+      <div class="progress-track"><div class="progress-fill" id="pbar"></div></div>
+    </div>
+    <div id="questions-container"></div>
+    <div class="cta-wrap">
+      <p class="cta-note" id="cta-note">Responda todas as afirmações para continuar</p>
+      <button class="cta-btn" id="calc-btn" disabled onclick="showResult()">Revelar meu arquétipo</button>
+    </div>
+  </div>
+
+  <div id="result"></div>
+</main>
+
+<footer>
+  © Letícia Redua · Estrategista de Imagem e Estilo · teste baseado no método Color Self
+</footer>
+
+<script>
+const questions = [
+  { text: "Quando entro em um lugar, gosto de ter presença e ser notada.", arch: "R" },
+  { text: "As pessoas me descrevem como acessível, simpática e fácil de conversar.", arch: "A" },
+  { text: "Valorizo elegância acima de qualquer tendência do momento.", arch: "P" },
+  { text: "Sou detalhista e perfeccionista — me incomoda quando algo está fora do lugar.", arch: "V" },
+  { text: "Prefiro ambientes sofisticados e refinados a lugares agitados.", arch: "R" },
+  { text: "Gosto de cores vibrantes e ambientes cheios de energia.", arch: "A" },
+  { text: "Tenho um lado reservado que poucos conhecem de verdade.", arch: "P" },
+  { text: "Transmito calma para as pessoas ao meu redor — mesmo quando estou agitada por dentro.", arch: "V" },
+  { text: "Minha força é mais marcante do que minha leveza.", arch: "R" },
+  { text: "Me adapto com facilidade a diferentes grupos e situações.", arch: "A" },
+  { text: "Prefiro menos itens, mas de qualidade e com propósito.", arch: "P" },
+  { text: "Ambientes harmoniosos me afetam muito — o espaço ao redor influencia meu estado de espírito.", arch: "V" }
+];
+
+const archetypes = {
+  R: {
+    name: "A Rainha",
+    season: "Outono",
+    keyword: "Glamour",
+    keywordBg: "#F5E6D0",
+    keywordColor: "#8B4513",
+    barColor: "#B8763A",
+    desc: "Você tem uma presença que antecede qualquer palavra. Marcante, sofisticada, com um glamour que não precisa se anunciar — ele simplesmente existe. As cores que amplificam isso são quentes, profundas e com peso.",
+    details: {
+      "Cores harmônicas": "Quentes, opacas e escuras",
+      "Palavra visual": "Imponente",
+      "Neutros": "Marrom e marfim",
+      "Metal": "Dourado, cobre, bronze",
+      "Evitar": "Tons muito frios ou acinzentados"
+    }
+  },
+  A: {
+    name: "A Artista",
+    season: "Primavera",
+    keyword: "Divertida",
+    keywordBg: "#FAECE7",
+    keywordColor: "#993C1D",
+    barColor: "#C85A2A",
+    desc: "Você é luminosa, acessível e contagiante. Há uma alegria natural em você que atrai as pessoas. As cores que mais vibram com sua essência são quentes, vivas e com brilho — elas amplificam sua simpatia.",
+    details: {
+      "Cores harmônicas": "Quentes e luminosas",
+      "Palavra visual": "Alegre",
+      "Neutros": "Marrom claro e marfim",
+      "Metal": "Dourado, cobre",
+      "Evitar": "Tons frios e muito escuros"
+    }
+  },
+  P: {
+    name: "O Príncipe",
+    season: "Inverno",
+    keyword: "Elegância",
+    keywordBg: "#E6EFF8",
+    keywordColor: "#2C4A6E",
+    barColor: "#3A6899",
+    desc: "Você carrega uma elegância intrínseca e uma precisão que impressiona. Há algo diplomático e clássico na forma como você se apresenta. Cores frias, luminosas e com profundidade estão em total harmonia com quem você é.",
+    details: {
+      "Cores harmônicas": "Frias, luminosas e escuras",
+      "Palavra visual": "Clássico",
+      "Neutros": "Preto e branco",
+      "Metal": "Prateado, ouro branco",
+      "Evitar": "Tons alaranjados"
+    }
+  },
+  V: {
+    name: "A Princesa",
+    season: "Verão",
+    keyword: "Delicadeza",
+    keywordBg: "#F5EAF0",
+    keywordColor: "#7A4060",
+    barColor: "#A85A80",
+    desc: "Você transmite suavidade, harmonia e um refinamento que vem de dentro. Há uma sensibilidade aguçada na forma como você percebe o mundo. As cores que mais ressoam com você são frias, suaves e com delicadeza.",
+    details: {
+      "Cores harmônicas": "Frias, opacas e claras",
+      "Palavra visual": "Suave",
+      "Neutros": "Cinza chumbo e gelo",
+      "Metal": "Prateado, ouro branco",
+      "Evitar": "Tons alaranjados e muito luminosos"
+    }
+  }
+};
+
+const answers = new Array(12).fill(null);
+const labels = ["Pouco", "Às vezes", "Muito sim"];
+
+function renderQuestions() {
+  const container = document.getElementById('questions-container');
+  container.innerHTML = questions.map((q, i) => `
+    <div class="question">
+      <p class="q-number">0${i+1}</p>
+      <p class="q-text">${q.text}</p>
+      <div class="q-options">
+        ${[1,2,3].map(v => `
+          <button class="q-btn${answers[i]===v?' selected':''}" onclick="answer(${i},${v})">${labels[v-1]}</button>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function answer(i, v) {
+  answers[i] = v;
+  const done = answers.filter(a => a!==null).length;
+  document.getElementById('pbar').style.width = (done/12*100)+'%';
+  document.getElementById('progress-text').textContent = done + ' / 12';
+  const btn = document.getElementById('calc-btn');
+  const note = document.getElementById('cta-note');
+  if (done === 12) {
+    btn.disabled = false;
+    note.textContent = 'Pronta para descobrir?';
+  } else {
+    note.textContent = (12-done) + ' afirmação' + (12-done>1?'ões':'') + ' restante' + (12-done>1?'s':'');
+  }
+  renderQuestions();
+}
+
+function showResult() {
+  const scores = { R:0, A:0, P:0, V:0 };
+  questions.forEach((q,i) => { scores[q.arch] += answers[i]; });
+  const sorted = Object.entries(scores).sort((a,b) => b[1]-a[1]);
+  const winner = sorted[0][0];
+  const arch = archetypes[winner];
+  const total = 9;
+
+  document.getElementById('quiz-section').style.display = 'none';
+  const resultDiv = document.getElementById('result');
+  resultDiv.style.display = 'block';
+
+  resultDiv.innerHTML = `
+    <div style="text-align:center;margin-bottom:2.5rem;padding-top:1rem;">
+      <p class="result-intro">seu arquétipo é</p>
+      <h2 class="result-name">${arch.name}</h2>
+      <p class="result-season">${arch.season}</p>
+    </div>
+
+    <div class="result-card">
+      <div class="result-keyword-wrap">
+        <span class="result-keyword" style="background:${arch.keywordBg};color:${arch.keywordColor}">${arch.keyword}</span>
+      </div>
+      <p class="result-desc">${arch.desc}</p>
+      <div class="result-details">
+        ${Object.entries(arch.details).map(([k,v]) => `
+          <div class="detail-item">
+            <p class="detail-label">${k}</p>
+            <p class="detail-value">${v}</p>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <p class="scores-title" style="margin-top:2rem">sua pontuação por arquétipo</p>
+    <div class="scores-grid">
+      ${sorted.map(([k, pts], idx) => `
+        <div class="score-item">
+          <p class="score-arch">${archetypes[k].name}${idx===0?'<span class="winner-badge">seu</span>':''}</p>
+          <p class="score-season">${archetypes[k].season}</p>
+          <div class="score-bar-track">
+            <div class="score-bar-fill" style="width:${Math.round(pts/total*100)}%;background:${archetypes[k].barColor}"></div>
+          </div>
+          <p class="score-pts">${pts} / 9 pts</p>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="cta-consult">
+      <p>Esse é o ponto de partida. A consultoria completa revela o que o olhar treinado enxerga além do teste.</p>
+      <a href="https://wa.me/5511982991065" target="_blank">Agendar consultoria</a>
+    </div>
+
+    <button class="reset-btn" onclick="reset()">Refazer o teste</button>
+  `;
+
+  setTimeout(() => {
+    resultDiv.querySelectorAll('.score-bar-fill').forEach(el => {
+      const w = el.style.width;
+      el.style.width = '0';
+      setTimeout(() => el.style.width = w, 100);
+    });
+  }, 100);
+
+  resultDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function reset() {
+  answers.fill(null);
+  document.getElementById('pbar').style.width = '0%';
+  document.getElementById('progress-text').textContent = '0 / 12';
+  document.getElementById('calc-btn').disabled = true;
+  document.getElementById('cta-note').textContent = 'Responda todas as afirmações para continuar';
+  document.getElementById('result').style.display = 'none';
+  document.getElementById('quiz-section').style.display = 'block';
+  renderQuestions();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+renderQuestions();
+</script>
+</body>
+</html>
